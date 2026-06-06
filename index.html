@@ -1,1685 +1,669 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="2026 조선대 진로취업박람회 공식 홈페이지 시안. 행사일시 2026년 10월 28일 수요일 10:00~17:00, 조선대학교 체육대학 1층 체육관." />
-  <title>2026 조선대 진로취업박람회</title>
-  <style>
-    :root {
-      --blue: #0033a0;
-      --blue-2: #0b58d0;
-      --teal: #00a3ad;
-      --gold: #cc8a00;
-      --orange: #ff6a13;
-      --gray: #a2aaad;
-      --ink: #111827;
-      --muted: #5b6472;
-      --line: rgba(17, 24, 39, .12);
-      --bg: #f6f8fc;
-      --card: rgba(255,255,255,.86);
-      --white: #fff;
-      --shadow: 0 24px 80px rgba(0, 32, 91, .16);
-      --shadow-soft: 0 16px 45px rgba(0, 31, 91, .10);
-      --radius-xl: 32px;
-      --radius-lg: 24px;
-      --radius-md: 18px;
-      --radius-sm: 12px;
-      --max: 1180px;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 12% 8%, rgba(0, 163, 173, .16), transparent 28%),
-        radial-gradient(circle at 86% 0%, rgba(255, 106, 19, .13), transparent 30%),
-        linear-gradient(180deg, #ffffff 0%, var(--bg) 42%, #ffffff 100%);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
-      letter-spacing: -.03em;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    img, svg { display: block; max-width: 100%; }
-    button, input, select, textarea { font-family: inherit; }
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    .topbar {
-      background: linear-gradient(90deg, var(--blue), var(--teal));
-      color: white;
-      font-size: 14px;
-      line-height: 1.4;
-    }
-    .topbar .wrap {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 10px 20px;
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      align-items: center;
-      text-align: center;
-    }
-    .topbar b { font-weight: 800; }
-    .pill-mini {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.18);
-      border: 1px solid rgba(255,255,255,.22);
-      white-space: nowrap;
-    }
-
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: saturate(1.6) blur(18px);
-      background: rgba(255,255,255,.82);
-      border-bottom: 1px solid rgba(17,24,39,.08);
-    }
-    .nav-inner {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 220px;
-    }
-    .brand-mark {
-      width: 44px;
-      height: 44px;
-      border-radius: 15px;
-      display: grid;
-      place-items: center;
-      color: white;
-      background:
-        linear-gradient(135deg, var(--blue) 0%, var(--blue-2) 52%, var(--teal) 100%);
-      box-shadow: 0 14px 32px rgba(0, 51, 160, .22);
-      font-weight: 900;
-      letter-spacing: -.06em;
-    }
-    .brand-title { display: grid; line-height: 1.08; }
-    .brand-title strong { font-size: 17px; letter-spacing: -.04em; }
-    .brand-title span { font-size: 12px; color: var(--muted); letter-spacing: .03em; font-weight: 700; }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .nav-links a {
-      padding: 10px 12px;
-      color: #334155;
-      border-radius: 999px;
-      font-size: 15px;
-      font-weight: 700;
-      transition: .18s ease;
-    }
-    .nav-links a:hover, .nav-links a:focus-visible {
-      color: var(--blue);
-      background: rgba(0,51,160,.08);
-      outline: none;
-    }
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--ink);
-      color: white !important;
-      padding: 11px 16px !important;
-      box-shadow: 0 12px 28px rgba(17,24,39,.18);
-    }
-    .nav-cta:hover { background: var(--blue) !important; }
-    .menu-btn {
-      display: none;
-      border: 0;
-      background: #eef3ff;
-      color: var(--blue);
-      border-radius: 14px;
-      padding: 10px 12px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .container {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 70px 0 50px;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(320px, .82fr);
-      gap: 28px;
-      align-items: center;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 14px;
-      border-radius: 999px;
-      color: var(--blue);
-      background: rgba(0,51,160,.08);
-      border: 1px solid rgba(0,51,160,.12);
-      font-weight: 900;
-      font-size: 14px;
-      letter-spacing: -.01em;
-    }
-    .eyebrow .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--orange);
-      box-shadow: 0 0 0 6px rgba(255,106,19,.14);
-    }
-    h1 {
-      margin: 24px 0 16px;
-      font-size: clamp(44px, 7vw, 82px);
-      line-height: .98;
-      letter-spacing: -.08em;
-    }
-    .gradient-text {
-      display: inline-block;
-      background: linear-gradient(120deg, var(--blue) 0%, var(--blue-2) 50%, var(--teal) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .hero-subtitle {
-      margin: 0 0 22px;
-      font-size: clamp(20px, 2.8vw, 30px);
-      line-height: 1.3;
-      color: #253044;
-      font-weight: 800;
-    }
-    .hero-copy {
-      margin: 0;
-      max-width: 720px;
-      color: var(--muted);
-      line-height: 1.76;
-      font-size: 17px;
-    }
-    .hero-actions {
-      margin-top: 30px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 50px;
-      padding: 0 20px;
-      border-radius: 16px;
-      border: 1px solid transparent;
-      font-weight: 900;
-      letter-spacing: -.03em;
-      cursor: pointer;
-      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--blue), var(--teal));
-      color: white;
-      box-shadow: 0 18px 38px rgba(0,51,160,.24);
-    }
-    .btn-secondary {
-      background: white;
-      color: var(--ink);
-      border-color: var(--line);
-      box-shadow: 0 14px 30px rgba(17,24,39,.08);
-    }
-    .meta-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 26px;
-      max-width: 780px;
-    }
-    .meta-card {
-      min-height: 102px;
-      padding: 16px;
-      border-radius: 20px;
-      background: rgba(255,255,255,.82);
-      border: 1px solid rgba(17,24,39,.08);
-      box-shadow: 0 14px 42px rgba(31,41,55,.08);
-    }
-    .meta-card span {
-      display: block;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-    .meta-card strong {
-      display: block;
-      font-size: 18px;
-      line-height: 1.35;
-      letter-spacing: -.05em;
-    }
-
-    .hero-panel {
-      position: relative;
-      border-radius: var(--radius-xl);
-      background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.78));
-      border: 1px solid rgba(255,255,255,.85);
-      box-shadow: var(--shadow);
-      padding: 24px;
-      overflow: hidden;
-    }
-    .hero-panel::before {
-      content: "";
-      position: absolute;
-      width: 280px;
-      height: 280px;
-      right: -90px;
-      top: -90px;
-      background: radial-gradient(circle, rgba(0,163,173,.24), transparent 70%);
-      pointer-events: none;
-    }
-    .panel-header {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    .panel-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #0f766e;
-      background: rgba(0,163,173,.10);
-      border: 1px solid rgba(0,163,173,.16);
-      padding: 8px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 900;
-    }
-    .panel-date {
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 800;
-    }
-    .countdown {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin: 14px 0 18px;
-    }
-    .count-box {
-      border-radius: 18px;
-      padding: 16px 8px;
-      background: linear-gradient(180deg, #f9fbff, #eef5ff);
-      border: 1px solid rgba(0,51,160,.10);
-      text-align: center;
-    }
-    .count-box strong {
-      display: block;
-      color: var(--blue);
-      font-size: clamp(24px, 4vw, 34px);
-      line-height: 1;
-      letter-spacing: -.06em;
-    }
-    .count-box span {
-      display: block;
-      margin-top: 6px;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .journey-card {
-      position: relative;
-      margin-top: 16px;
-      padding: 20px;
-      border-radius: 24px;
-      background: var(--ink);
-      color: white;
-      overflow: hidden;
-    }
-    .journey-card::after {
-      content: "";
-      position: absolute;
-      inset: auto -45px -65px auto;
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      background: rgba(255,106,19,.45);
-      filter: blur(8px);
-    }
-    .journey-card h2 {
-      margin: 0 0 12px;
-      font-size: 22px;
-      letter-spacing: -.05em;
-      position: relative;
-      z-index: 1;
-    }
-    .journey-steps {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      gap: 8px;
-    }
-    .journey-step {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 16px;
-      background: rgba(255,255,255,.08);
-      border: 1px solid rgba(255,255,255,.10);
-      font-weight: 800;
-    }
-    .journey-step span {
-      display: grid;
-      place-items: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: white;
-      color: var(--blue);
-      font-size: 13px;
-      font-weight: 950;
-    }
-    .mini-notice {
-      position: relative;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      padding: 16px;
-      margin-top: 14px;
-      border-radius: 20px;
-      background: #fff7ed;
-      border: 1px solid rgba(255,106,19,.18);
-      color: #8a3a07;
-      line-height: 1.55;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    section { padding: 66px 0; }
-    .section-head {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 26px;
-    }
-    .section-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--blue);
-      background: rgba(0,51,160,.07);
-      border: 1px solid rgba(0,51,160,.10);
-      border-radius: 999px;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 950;
-    }
-    .section-title {
-      margin: 12px 0 0;
-      font-size: clamp(30px, 4.2vw, 48px);
-      line-height: 1.08;
-      letter-spacing: -.07em;
-    }
-    .section-desc {
-      margin: 14px 0 0;
-      color: var(--muted);
-      line-height: 1.75;
-      font-size: 16px;
-      max-width: 720px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .stat-card {
-      padding: 26px;
-      border-radius: var(--radius-lg);
-      background: white;
-      border: 1px solid rgba(17,24,39,.08);
-      box-shadow: var(--shadow-soft);
-      position: relative;
-      overflow: hidden;
-      min-height: 170px;
-    }
-    .stat-card::after {
-      content: "";
-      position: absolute;
-      inset: auto -45px -55px auto;
-      width: 145px;
-      height: 145px;
-      border-radius: 50%;
-      background: rgba(0,51,160,.07);
-    }
-    .stat-card .icon {
-      width: 44px;
-      height: 44px;
-      display: grid;
-      place-items: center;
-      border-radius: 15px;
-      background: #eef5ff;
-      color: var(--blue);
-      font-size: 22px;
-      margin-bottom: 20px;
-    }
-    .stat-card strong {
-      display: block;
-      font-size: 35px;
-      line-height: 1;
-      letter-spacing: -.07em;
-    }
-    .stat-card span {
-      display: block;
-      color: var(--muted);
-      margin-top: 10px;
-      line-height: 1.55;
-      font-weight: 700;
-    }
-
-    .program-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .program-card {
-      position: relative;
-      display: grid;
-      gap: 14px;
-      padding: 26px;
-      border-radius: var(--radius-lg);
-      background: rgba(255,255,255,.88);
-      border: 1px solid rgba(17,24,39,.08);
-      box-shadow: 0 14px 38px rgba(31,41,55,.08);
-      overflow: hidden;
-      min-height: 255px;
-    }
-    .program-card::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 6px;
-      background: linear-gradient(90deg, var(--blue), var(--teal), var(--orange));
-    }
-    .program-icon {
-      width: 52px;
-      height: 52px;
-      display: grid;
-      place-items: center;
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(0,51,160,.10), rgba(0,163,173,.12));
-      font-size: 26px;
-    }
-    .program-card h3 {
-      margin: 0;
-      font-size: 22px;
-      letter-spacing: -.06em;
-    }
-    .program-card p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.7;
-      font-size: 15px;
-    }
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: auto;
-    }
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 6px 9px;
-      border-radius: 999px;
-      background: #f1f5f9;
-      color: #475569;
-      font-size: 12px;
-      font-weight: 900;
-    }
-
-    .flow {
-      border-radius: var(--radius-xl);
-      background: linear-gradient(135deg, var(--blue), #082563 58%, #121826);
-      color: white;
-      padding: 34px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      position: relative;
-    }
-    .flow::after {
-      content: "";
-      position: absolute;
-      width: 360px;
-      height: 360px;
-      right: -120px;
-      top: -140px;
-      border-radius: 50%;
-      background: rgba(0,163,173,.34);
-      filter: blur(1px);
-    }
-    .flow-title {
-      position: relative;
-      z-index: 1;
-      margin: 0 0 20px;
-      font-size: clamp(26px, 4vw, 42px);
-      line-height: 1.15;
-      letter-spacing: -.07em;
-    }
-    .flow-line {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .flow-item {
-      min-height: 145px;
-      padding: 18px;
-      border-radius: 22px;
-      background: rgba(255,255,255,.09);
-      border: 1px solid rgba(255,255,255,.14);
-    }
-    .flow-item .num {
-      display: inline-grid;
-      place-items: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(255,255,255,.94);
-      color: var(--blue);
-      font-weight: 950;
-      margin-bottom: 14px;
-    }
-    .flow-item strong {
-      display: block;
-      font-size: 17px;
-      letter-spacing: -.05em;
-    }
-    .flow-item span {
-      display: block;
-      margin-top: 8px;
-      color: rgba(255,255,255,.74);
-      line-height: 1.55;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .booth-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .filter-btn {
-      border: 1px solid rgba(17,24,39,.10);
-      background: white;
-      border-radius: 999px;
-      padding: 10px 14px;
-      color: #475569;
-      cursor: pointer;
-      font-weight: 900;
-      transition: .18s ease;
-    }
-    .filter-btn.active, .filter-btn:hover {
-      color: white;
-      background: var(--blue);
-      border-color: var(--blue);
-    }
-    .booth-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .booth-card {
-      min-height: 156px;
-      padding: 18px;
-      border-radius: 22px;
-      background: white;
-      border: 1px solid rgba(17,24,39,.08);
-      box-shadow: 0 12px 30px rgba(31,41,55,.07);
-      display: grid;
-      gap: 10px;
-      transition: .18s ease;
-    }
-    .booth-card:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(31,41,55,.10); }
-    .booth-chip {
-      justify-self: start;
-      padding: 6px 9px;
-      border-radius: 999px;
-      background: rgba(0,51,160,.08);
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: 950;
-    }
-    .booth-card h3 {
-      margin: 0;
-      font-size: 19px;
-      letter-spacing: -.05em;
-      line-height: 1.26;
-    }
-    .booth-card p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.55;
-      font-size: 14px;
-    }
-
-    .timeline-wrap {
-      display: grid;
-      grid-template-columns: .9fr 1.1fr;
-      gap: 22px;
-      align-items: stretch;
-    }
-    .time-card, .guide-card, .faq-card {
-      border-radius: var(--radius-lg);
-      background: white;
-      border: 1px solid rgba(17,24,39,.08);
-      box-shadow: var(--shadow-soft);
-      padding: 26px;
-    }
-    .time-list { display: grid; gap: 12px; margin-top: 18px; }
-    .time-item {
-      display: grid;
-      grid-template-columns: 94px 1fr;
-      gap: 16px;
-      align-items: start;
-      padding: 16px;
-      border-radius: 18px;
-      background: #f8fafc;
-      border: 1px solid rgba(17,24,39,.06);
-    }
-    .time-item time {
-      color: var(--blue);
-      font-weight: 950;
-      font-size: 16px;
-    }
-    .time-item strong {
-      display: block;
-      font-size: 17px;
-      letter-spacing: -.05em;
-    }
-    .time-item span {
-      display: block;
-      margin-top: 5px;
-      color: var(--muted);
-      line-height: 1.5;
-      font-size: 14px;
-    }
-    .stamp-card {
-      min-height: 100%;
-      border-radius: var(--radius-lg);
-      background:
-        linear-gradient(180deg, rgba(255,255,255,.90), rgba(255,255,255,.80)),
-        radial-gradient(circle at 80% 10%, rgba(255,106,19,.25), transparent 35%),
-        radial-gradient(circle at 12% 100%, rgba(0,163,173,.20), transparent 35%);
-      border: 1px solid rgba(17,24,39,.08);
-      box-shadow: var(--shadow-soft);
-      padding: 28px;
-    }
-    .stamp-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 20px;
-    }
-    .stamp {
-      min-height: 112px;
-      border: 2px dashed rgba(0,51,160,.24);
-      border-radius: 20px;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 12px;
-      background: rgba(255,255,255,.70);
-    }
-    .stamp b { display: block; color: var(--blue); font-size: 15px; }
-    .stamp span { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; font-weight: 800; }
-
-    .apply-panel {
-      display: grid;
-      grid-template-columns: .95fr 1.05fr;
-      gap: 22px;
-      align-items: stretch;
-      border-radius: var(--radius-xl);
-      background: white;
-      border: 1px solid rgba(17,24,39,.08);
-      box-shadow: var(--shadow);
-      padding: 24px;
-      overflow: hidden;
-    }
-    .apply-visual {
-      border-radius: 26px;
-      padding: 28px;
-      color: white;
-      background:
-        linear-gradient(135deg, rgba(0,51,160,.98), rgba(0,163,173,.86)),
-        radial-gradient(circle at 15% 15%, rgba(255,255,255,.16), transparent 24%);
-      min-height: 420px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      position: relative;
-    }
-    .apply-visual::after {
-      content: "CSU";
-      position: absolute;
-      right: -15px;
-      bottom: -28px;
-      font-size: 124px;
-      font-weight: 950;
-      letter-spacing: -.12em;
-      color: rgba(255,255,255,.08);
-    }
-    .qr-mock {
-      width: 152px;
-      height: 152px;
-      border-radius: 22px;
-      background: white;
-      padding: 14px;
-      box-shadow: 0 18px 38px rgba(0,0,0,.16);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      grid-template-rows: repeat(5, 1fr);
-      gap: 5px;
-      position: relative;
-      z-index: 1;
-    }
-    .qr-mock i {
-      display: block;
-      border-radius: 4px;
-      background: #111827;
-      opacity: .9;
-    }
-    .qr-mock i:nth-child(2n) { opacity: .18; }
-    .qr-mock i:nth-child(5n) { background: var(--teal); opacity: .85; }
-    .apply-visual h3 {
-      position: relative;
-      z-index: 1;
-      margin: 26px 0 8px;
-      font-size: 28px;
-      letter-spacing: -.07em;
-    }
-    .apply-visual p {
-      position: relative;
-      z-index: 1;
-      margin: 0;
-      color: rgba(255,255,255,.78);
-      line-height: 1.7;
-    }
-    .apply-form {
-      padding: 8px 6px 8px 0;
-    }
-    .step-list { display: grid; gap: 12px; margin-top: 20px; }
-    .apply-step {
-      display: grid;
-      grid-template-columns: 42px 1fr;
-      gap: 14px;
-      align-items: start;
-      padding: 16px;
-      border-radius: 20px;
-      background: #f8fafc;
-      border: 1px solid rgba(17,24,39,.06);
-    }
-    .apply-step .step-no {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border-radius: 15px;
-      background: rgba(0,51,160,.10);
-      color: var(--blue);
-      font-weight: 950;
-    }
-    .apply-step strong { display: block; font-size: 17px; letter-spacing: -.05em; }
-    .apply-step span { display: block; margin-top: 4px; color: var(--muted); line-height: 1.55; font-size: 14px; }
-    .link-placeholder {
-      margin-top: 20px;
-      padding: 16px;
-      border-radius: 20px;
-      border: 1px solid rgba(0,51,160,.12);
-      background: rgba(0,51,160,.05);
-      color: #1e3a8a;
-      line-height: 1.6;
-      font-weight: 800;
-    }
-
-    .guide-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .guide-card h3, .time-card h3, .faq-card h3, .stamp-card h3 {
-      margin: 0;
-      font-size: 22px;
-      letter-spacing: -.06em;
-    }
-    .guide-card p, .faq-card p, .stamp-card p {
-      color: var(--muted);
-      line-height: 1.7;
-      margin: 12px 0 0;
-    }
-    .guide-card ul {
-      padding: 0;
-      margin: 16px 0 0;
-      list-style: none;
-      display: grid;
-      gap: 9px;
-    }
-    .guide-card li {
-      display: flex;
-      gap: 9px;
-      color: #334155;
-      line-height: 1.55;
-      font-weight: 700;
-    }
-    .guide-card li::before {
-      content: "✓";
-      flex: 0 0 22px;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: rgba(0,163,173,.12);
-      color: #0f766e;
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      font-weight: 950;
-    }
-
-    .venue {
-      border-radius: var(--radius-xl);
-      background:
-        linear-gradient(135deg, rgba(255,255,255,.92), rgba(255,255,255,.78)),
-        radial-gradient(circle at 0% 100%, rgba(0,51,160,.16), transparent 34%),
-        radial-gradient(circle at 100% 0%, rgba(255,106,19,.15), transparent 34%);
-      border: 1px solid rgba(17,24,39,.08);
-      box-shadow: var(--shadow-soft);
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 1fr 1.05fr;
-      min-height: 430px;
-    }
-    .map-mock {
-      position: relative;
-      min-height: 430px;
-      background:
-        linear-gradient(90deg, rgba(255,255,255,.76) 1px, transparent 1px),
-        linear-gradient(rgba(255,255,255,.76) 1px, transparent 1px),
-        linear-gradient(135deg, #dceafe, #c9f1f3);
-      background-size: 42px 42px, 42px 42px, auto;
-      overflow: hidden;
-    }
-    .map-road {
-      position: absolute;
-      background: rgba(255,255,255,.88);
-      box-shadow: inset 0 0 0 1px rgba(17,24,39,.04);
-      border-radius: 999px;
-    }
-    .map-road.r1 { width: 120%; height: 26px; left: -12%; top: 44%; transform: rotate(-18deg); }
-    .map-road.r2 { width: 92%; height: 22px; right: -16%; top: 62%; transform: rotate(14deg); }
-    .map-road.r3 { width: 18px; height: 100%; left: 46%; top: 0; transform: rotate(10deg); }
-    .pin {
-      position: absolute;
-      left: 50%;
-      top: 48%;
-      transform: translate(-50%, -100%);
-      width: 70px;
-      height: 70px;
-      border-radius: 50% 50% 50% 6px;
-      background: var(--orange);
-      transform-origin: center;
-      rotate: -45deg;
-      box-shadow: 0 16px 36px rgba(255,106,19,.28);
-    }
-    .pin::after {
-      content: "";
-      position: absolute;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: white;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-    }
-    .map-label {
-      position: absolute;
-      left: 50%;
-      top: 53%;
-      transform: translateX(-50%);
-      padding: 11px 15px;
-      border-radius: 999px;
-      background: white;
-      color: var(--blue);
-      font-weight: 950;
-      box-shadow: 0 14px 30px rgba(31,41,55,.12);
-      white-space: nowrap;
-    }
-    .venue-info { padding: 34px; display: flex; flex-direction: column; justify-content: center; }
-    .venue-list { display: grid; gap: 12px; margin-top: 20px; }
-    .venue-item {
-      display: grid;
-      grid-template-columns: 42px 1fr;
-      gap: 14px;
-      align-items: center;
-      padding: 15px;
-      border-radius: 18px;
-      background: rgba(255,255,255,.72);
-      border: 1px solid rgba(17,24,39,.06);
-    }
-    .venue-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: rgba(0,51,160,.09);
-      color: var(--blue);
-      display: grid;
-      place-items: center;
-      font-size: 22px;
-    }
-    .venue-item strong { display: block; font-size: 16px; letter-spacing: -.04em; }
-    .venue-item span { display: block; margin-top: 3px; color: var(--muted); font-size: 14px; line-height: 1.4; }
-
-    .faq-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-    details.faq-card {
-      padding: 0;
-      overflow: hidden;
-    }
-    details summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 22px 24px;
-      font-size: 18px;
-      font-weight: 950;
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      align-items: center;
-    }
-    details summary::-webkit-details-marker { display: none; }
-    details summary::after {
-      content: "+";
-      width: 28px;
-      height: 28px;
-      flex: 0 0 28px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      color: white;
-      background: var(--blue);
-      font-size: 20px;
-      line-height: 1;
-    }
-    details[open] summary::after { content: "−"; }
-    details p {
-      margin: 0;
-      padding: 0 24px 22px;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-
-    .final-cta {
-      margin: 20px 0 80px;
-      border-radius: var(--radius-xl);
-      padding: 42px;
-      color: white;
-      background:
-        linear-gradient(135deg, var(--blue), #0b5fd7 45%, var(--teal)),
-        radial-gradient(circle at 12% 15%, rgba(255,255,255,.2), transparent 22%);
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 22px;
-      align-items: center;
-      overflow: hidden;
-      position: relative;
-    }
-    .final-cta::after {
-      content: "";
-      position: absolute;
-      width: 260px;
-      height: 260px;
-      border-radius: 50%;
-      background: rgba(255,255,255,.12);
-      right: -80px;
-      bottom: -110px;
-    }
-    .final-cta h2 {
-      position: relative;
-      z-index: 1;
-      margin: 0;
-      font-size: clamp(28px, 4.2vw, 46px);
-      line-height: 1.1;
-      letter-spacing: -.07em;
-    }
-    .final-cta p {
-      position: relative;
-      z-index: 1;
-      margin: 14px 0 0;
-      color: rgba(255,255,255,.78);
-      line-height: 1.65;
-      font-size: 16px;
-    }
-    .final-cta .btn { position: relative; z-index: 1; background: white; color: var(--blue); }
-
-    footer {
-      background: #0b1020;
-      color: white;
-      padding: 36px 0;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 22px;
-      align-items: start;
-    }
-    footer p {
-      margin: 10px 0 0;
-      color: rgba(255,255,255,.62);
-      line-height: 1.65;
-      font-size: 14px;
-    }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
-    .footer-links a {
-      padding: 8px 11px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.08);
-      color: rgba(255,255,255,.76);
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .reveal { opacity: 0; transform: translateY(18px); transition: .7s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 980px) {
-      .hero-grid, .timeline-wrap, .apply-panel, .venue, .final-cta, .footer-grid { grid-template-columns: 1fr; }
-      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .program-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .flow-line { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .booth-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .guide-grid { grid-template-columns: 1fr; }
-      .footer-links { justify-content: flex-start; }
-      .apply-form { padding: 0; }
-    }
-
-    @media (max-width: 820px) {
-      .menu-btn { display: inline-flex; align-items: center; gap: 6px; }
-      .nav-links {
-        position: absolute;
-        top: 73px;
-        left: 14px;
-        right: 14px;
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 14px;
-        border-radius: 22px;
-        background: rgba(255,255,255,.96);
-        border: 1px solid rgba(17,24,39,.08);
-        box-shadow: var(--shadow-soft);
-      }
-      .nav-links.open { display: flex; }
-      .nav-links a { border-radius: 14px; }
-      .nav-cta { width: 100%; }
-      .brand { min-width: auto; }
-      .meta-row { grid-template-columns: 1fr; }
-      .section-head { align-items: start; flex-direction: column; }
-    }
-
-    @media (max-width: 620px) {
-      .topbar .wrap { flex-direction: column; gap: 8px; }
-      .hero { padding-top: 42px; }
-      .hero-panel, .flow, .apply-panel, .final-cta { padding: 20px; border-radius: 24px; }
-      .countdown { grid-template-columns: repeat(2, 1fr); }
-      .stats-grid, .program-grid, .flow-line, .booth-grid, .faq-grid, .stamp-grid { grid-template-columns: 1fr; }
-      .booth-toolbar { align-items: start; flex-direction: column; }
-      .time-item { grid-template-columns: 1fr; gap: 6px; }
-      .venue-info { padding: 24px; }
-      h1 { font-size: 44px; }
-      .hero-actions .btn { width: 100%; }
-    }
-
-    @media print {
-      .topbar, .nav, .hero-actions, .final-cta, footer { display: none !important; }
-      body { background: white; }
-      section, .hero { padding: 22px 0; }
-      .hero-panel, .stat-card, .program-card, .flow, .booth-card, .time-card, .stamp-card, .apply-panel, .guide-card, .venue, .faq-card { box-shadow: none !important; }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>조선대학교 진로취업박람회 채용연계 성과 관리 대시보드</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Noto Sans KR) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        chosunblue: '#004c97',
+                        chosunnavy: '#00254C',
+                        chosunsky: '#F0F6FC',
+                        chosunaccent: '#4098FF',
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #004c97;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4098FF;
+        }
+    </style>
 </head>
-<body>
-  <div class="topbar" role="banner">
-    <div class="wrap">
-      <span class="pill-mini">📌 사전신청 페이지 시안</span>
-      <span><b>2026.10.28.(수) 10:00~17:00</b> · 조선대학교 체육대학 1층 체육관</span>
-    </div>
-  </div>
+<body class="bg-slate-50 font-sans min-h-screen flex flex-col">
 
-  <nav class="nav" aria-label="주요 메뉴">
-    <div class="nav-inner">
-      <a class="brand" href="#top" aria-label="2026 조선대 진로취업박람회 홈">
-        <div class="brand-mark">CSU</div>
-        <div class="brand-title">
-          <strong>진로취업박람회</strong>
-          <span>CHOSUN CAREER FAIR 2026</span>
+    <!-- Header & Navigation -->
+    <header class="bg-chosunnavy text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo & Title -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-white p-1 rounded-md">
+                        <span class="text-chosunblue font-black text-lg tracking-wider px-1">CSU</span>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-bold tracking-tight">조선대학교 진로취업박람회</h1>
+                        <p class="text-[10px] text-blue-200 uppercase tracking-widest">CSU Career & Job Fair Funnel Dashboard</p>
+                    </div>
+                </div>
+                <!-- Clean Spacer (Removed the Ministry of Employment Badge as requested) -->
+                <div class="hidden md:flex items-center space-x-2 text-xs text-blue-100 opacity-80">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>진로를 설계하고, 취업의 기회를 만나다!</span>
+                </div>
+            </div>
         </div>
-      </a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navLinks">☰ 메뉴</button>
-      <div class="nav-links" id="navLinks">
-        <a href="#about">행사소개</a>
-        <a href="#program">프로그램</a>
-        <a href="#booths">부스안내</a>
-        <a href="#apply">참여신청</a>
-        <a href="#venue">오시는 길</a>
-        <a class="nav-cta" href="#apply">신청하기 →</a>
-      </div>
-    </div>
-  </nav>
-
-  <main id="top">
-    <header class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy-wrap reveal">
-          <span class="eyebrow"><span class="dot" aria-hidden="true"></span> 2026 CSU CAREER FAIR · ONE-DAY CAREER PLATFORM</span>
-          <h1><span class="gradient-text">2026 조선대</span><br />진로취업박람회</h1>
-          <p class="hero-subtitle">내일을 찾고, 기업과 연결되는 하루</p>
-          <p class="hero-copy">
-            기업 채용상담, 동문 현직자 멘토링, 입사지원 컨설팅, 취업 체험 이벤트를 한 자리에서 만나는 조선대학교 대표 진로·취업 플랫폼입니다. 희망 부스와 시간대를 사전 신청하고, 현장에서 맞춤형 상담과 실전 취업 정보를 받아보세요.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#apply">참여신청 바로가기</a>
-            <a class="btn btn-secondary" href="#program">프로그램 살펴보기</a>
-          </div>
-          <div class="meta-row" aria-label="행사 핵심 정보">
-            <div class="meta-card">
-              <span>행사일시</span>
-              <strong>2026년 10월 28일 수요일<br />10:00~17:00</strong>
-            </div>
-            <div class="meta-card">
-              <span>행사장소</span>
-              <strong>조선대학교 체육대학<br />1층 체육관</strong>
-            </div>
-            <div class="meta-card">
-              <span>참여방식</span>
-              <strong>사전 신청 + 현장 접수<br />희망부스 예약제</strong>
-            </div>
-          </div>
-        </div>
-
-        <aside class="hero-panel reveal" aria-label="행사 카운트다운 및 핵심 안내">
-          <div class="panel-header">
-            <span class="panel-label">⏱ D-DAY COUNTDOWN</span>
-            <span class="panel-date">2026.10.28 WED</span>
-          </div>
-          <div class="countdown" aria-live="polite">
-            <div class="count-box"><strong id="days">--</strong><span>Days</span></div>
-            <div class="count-box"><strong id="hours">--</strong><span>Hours</span></div>
-            <div class="count-box"><strong id="minutes">--</strong><span>Minutes</span></div>
-            <div class="count-box"><strong id="seconds">--</strong><span>Seconds</span></div>
-          </div>
-          <div class="journey-card">
-            <h2>Career Discovery → Job Matching → Future Launch</h2>
-            <div class="journey-steps">
-              <div class="journey-step"><span>1</span> 관심 직무·기업 탐색</div>
-              <div class="journey-step"><span>2</span> 현직자·채용담당자 상담</div>
-              <div class="journey-step"><span>3</span> 입사지원·면접 준비 연결</div>
-            </div>
-          </div>
-          <div class="mini-notice">
-            <strong>안내</strong>
-            <span>상담·멘토링·입사지원 면접은 부스별 10~15분 단위로 운영됩니다. 예약 시간 5분 전에는 대기해주세요.</span>
-          </div>
-        </aside>
-      </div>
     </header>
 
-    <section id="about">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-kicker">행사소개</span>
-            <h2 class="section-title">기업·동문·기관이 함께 만드는<br />조선대 맞춤형 취업 연결의 장</h2>
-            <p class="section-desc">
-              지역 우수기업과 조선대학교 동문 현직자, 교내외 취업지원기관을 연계하여 학생의 진로탐색부터 실전 취업준비까지 한 번에 경험할 수 있도록 설계했습니다.
-            </p>
-          </div>
-        </div>
-
-        <div class="stats-grid reveal">
-          <article class="stat-card">
-            <div class="icon">🏢</div>
-            <strong>55+</strong>
-            <span>참가기업 및 채용상담 부스 목표</span>
-          </article>
-          <article class="stat-card">
-            <div class="icon">🎪</div>
-            <strong>80</strong>
-            <span>기업·이벤트·교내외 기관 부스 내외</span>
-          </article>
-          <article class="stat-card">
-            <div class="icon">🙋</div>
-            <strong>1,600+</strong>
-            <span>재학생·졸업생 참여 목표</span>
-          </article>
-          <article class="stat-card">
-            <div class="icon">💬</div>
-            <strong>10~15</strong>
-            <span>부스별 상담·면접 운영 시간</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container">
-        <div class="flow reveal" aria-label="박람회 참여 동선">
-          <h2 class="flow-title">추천 참여 동선</h2>
-          <div class="flow-line">
-            <div class="flow-item"><span class="num">1</span><strong>입장·체크인</strong><span>사전 신청 확인, 스탬프 미션 카드 수령</span></div>
-            <div class="flow-item"><span class="num">2</span><strong>기업상담</strong><span>희망기업 상담, 채용정보 확인, 입사조건 질의</span></div>
-            <div class="flow-item"><span class="num">3</span><strong>멘토링·컨설팅</strong><span>동문 현직자 직무상담, 서류·면접 코칭</span></div>
-            <div class="flow-item"><span class="num">4</span><strong>취업체험</strong><span>퍼스널컬러, 인생네컷, 취업 이벤트 참여</span></div>
-            <div class="flow-item"><span class="num">5</span><strong>후속연계</strong><span>입사지원, 추가면접, 취업지원 프로그램 연결</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="program">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-kicker">프로그램</span>
-            <h2 class="section-title">참여 목적에 따라 고르는<br />7개 핵심 프로그램</h2>
-            <p class="section-desc">
-              기업 상담과 멘토링 중심의 실전형 프로그램에 학생 참여를 높이는 체험형 콘텐츠를 결합했습니다.
-            </p>
-          </div>
-        </div>
-
-        <div class="program-grid reveal">
-          <article class="program-card">
-            <div class="program-icon">🏢</div>
-            <h3>기업 채용상담관</h3>
-            <p>주요 참여기업의 채용담당자와 직접 상담하며 직무, 채용절차, 필요역량, 입사지원 방향을 확인합니다.</p>
-            <div class="tag-row"><span class="tag">기업상담</span><span class="tag">채용정보</span><span class="tag">입사지원</span></div>
-          </article>
-          <article class="program-card">
-            <div class="program-icon">🧑‍💼</div>
-            <h3>동문 현직자 멘토링</h3>
-            <p>조선대 동문 현직자와 1:1 또는 소그룹 상담을 통해 직무 현실, 커리어 경로, 취업 준비법을 듣습니다.</p>
-            <div class="tag-row"><span class="tag">직무이해</span><span class="tag">동문멘토</span><span class="tag">커리어패스</span></div>
-          </article>
-          <article class="program-card">
-            <div class="program-icon">📝</div>
-            <h3>취업전략팀 컨설팅</h3>
-            <p>이력서·자기소개서·면접 준비 방향을 점검하고, 대학일자리플러스센터 프로그램과 후속 상담으로 연결합니다.</p>
-            <div class="tag-row"><span class="tag">서류첨삭</span><span class="tag">면접전략</span><span class="tag">후속관리</span></div>
-          </article>
-          <article class="program-card">
-            <div class="program-icon">🎤</div>
-            <h3>취업 토크콘서트</h3>
-            <p>현직자와 채용 전문가가 들려주는 산업·직무 트렌드, 취업 성공사례, Q&A 중심의 공개 세션입니다.</p>
-            <div class="tag-row"><span class="tag">특강</span><span class="tag">Q&A</span><span class="tag">동기부여</span></div>
-          </article>
-          <article class="program-card">
-            <div class="program-icon">🎨</div>
-            <h3>퍼스널컬러 체험</h3>
-            <p>면접 이미지와 첫인상 관리에 도움이 되는 컬러 진단 및 스타일링 포인트를 제공합니다.</p>
-            <div class="tag-row"><span class="tag">이미지메이킹</span><span class="tag">면접복장</span></div>
-          </article>
-          <article class="program-card">
-            <div class="program-icon">📸</div>
-            <h3>인생네컷 & 이벤트존</h3>
-            <p>스탬프 미션, 포토존, 참여 이벤트를 통해 박람회 참여 경험을 높이고 현장 체류 시간을 확대합니다.</p>
-            <div class="tag-row"><span class="tag">이벤트</span><span class="tag">포토존</span><span class="tag">스탬프</span></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="booths">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-kicker">부스안내</span>
-            <h2 class="section-title">주요 부스 미리보기</h2>
-            <p class="section-desc">참여기업 및 프로그램은 확정 과정에서 변경될 수 있습니다. 최종 부스 배치도와 시간표는 행사 전 홈페이지에 업데이트됩니다.</p>
-          </div>
-        </div>
-
-        <div class="booth-toolbar reveal">
-          <div class="filters" role="group" aria-label="부스 필터">
-            <button class="filter-btn active" type="button" data-filter="all">전체</button>
-            <button class="filter-btn" type="button" data-filter="company">기업상담</button>
-            <button class="filter-btn" type="button" data-filter="mentor">멘토링</button>
-            <button class="filter-btn" type="button" data-filter="event">체험이벤트</button>
-            <button class="filter-btn" type="button" data-filter="support">취업지원</button>
-          </div>
-          <button class="btn btn-secondary" type="button" onclick="window.print()">안내자료 출력</button>
-        </div>
-
-        <div class="booth-grid reveal" id="boothGrid">
-          <article class="booth-card" data-category="company"><span class="booth-chip">기업상담</span><h3>파라다이스호텔</h3><p>호텔·서비스 직무 상담 및 채용정보 안내</p></article>
-          <article class="booth-card" data-category="company"><span class="booth-chip">기업상담</span><h3>삼성바이오로직스</h3><p>바이오·품질·생산·연구지원 직무 탐색</p></article>
-          <article class="booth-card" data-category="company"><span class="booth-chip">기업상담</span><h3>엠코테크놀로지코리아</h3><p>반도체 패키징·제조·공정 관련 상담</p></article>
-          <article class="booth-card" data-category="company"><span class="booth-chip">기업상담</span><h3>YG엔터</h3><p>콘텐츠·엔터테인먼트 분야 직무 이해</p></article>
-          <article class="booth-card" data-category="mentor"><span class="booth-chip">멘토링</span><h3>동문 현직자 멘토링</h3><p>직무별 커리어 준비법 및 현업 경험 공유</p></article>
-          <article class="booth-card" data-category="support"><span class="booth-chip">취업지원</span><h3>취업전략팀</h3><p>입사지원서류·면접·취업프로그램 연계 상담</p></article>
-          <article class="booth-card" data-category="support"><span class="booth-chip">취업지원</span><h3>청년정책 상담</h3><p>국민취업지원제도, 내일배움카드 등 정책 안내</p></article>
-          <article class="booth-card" data-category="event"><span class="booth-chip">체험이벤트</span><h3>퍼스널컬러</h3><p>면접 이미지 개선을 위한 컬러 진단 체험</p></article>
-          <article class="booth-card" data-category="event"><span class="booth-chip">체험이벤트</span><h3>인생네컷</h3><p>참여 인증 포토존 및 박람회 추억 만들기</p></article>
-          <article class="booth-card" data-category="support"><span class="booth-chip">취업지원</span><h3>AI 면접 체험</h3><p>면접 답변 연습과 피드백 경험 제공</p></article>
-          <article class="booth-card" data-category="event"><span class="booth-chip">체험이벤트</span><h3>스탬프 미션</h3><p>부스 참여 인증 후 경품 이벤트 응모</p></article>
-          <article class="booth-card" data-category="event"><span class="booth-chip">휴식공간</span><h3>푸드트럭존</h3><p>상담 대기 및 네트워킹을 위한 휴식 공간</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container timeline-wrap">
-        <div class="time-card reveal">
-          <span class="section-kicker">운영시간표</span>
-          <h3 style="margin-top:14px;">10:00부터 17:00까지<br />상시 상담형으로 운영</h3>
-          <div class="time-list">
-            <div class="time-item"><time>10:00</time><div><strong>박람회 오픈·입장 체크인</strong><span>안내데스크에서 사전 신청 확인 및 현장 동선 안내</span></div></div>
-            <div class="time-item"><time>10:30</time><div><strong>기업상담·멘토링 시작</strong><span>예약 시간 기준 부스별 상담, 현장 대기자 순차 안내</span></div></div>
-            <div class="time-item"><time>12:00</time><div><strong>취업 체험 이벤트 운영</strong><span>퍼스널컬러, 인생네컷, 스탬프 미션 참여</span></div></div>
-            <div class="time-item"><time>14:00</time><div><strong>취업 토크콘서트·특강</strong><span>채용 트렌드와 직무별 취업 전략 공개 세션</span></div></div>
-            <div class="time-item"><time>16:30</time><div><strong>스탬프 미션 마감·경품 안내</strong><span>참여 인증 및 후속 상담 신청 안내</span></div></div>
-          </div>
-        </div>
-
-        <div class="stamp-card reveal">
-          <span class="section-kicker">참여 이벤트</span>
-          <h3 style="margin-top:14px;">스탬프 미션으로 상담 참여율을 높입니다</h3>
-          <p>기업상담, 멘토링, 취업지원, 체험부스 등 지정 미션을 완료하면 스탬프를 받을 수 있습니다. 누적 스탬프 기준으로 현장 경품 이벤트에 참여할 수 있습니다.</p>
-          <div class="stamp-grid" aria-label="스탬프 미션 예시">
-            <div class="stamp"><div><b>기업상담</b><span>희망기업 1곳 이상</span></div></div>
-            <div class="stamp"><div><b>멘토링</b><span>동문·현직자 상담</span></div></div>
-            <div class="stamp"><div><b>취업지원</b><span>서류·면접 컨설팅</span></div></div>
-            <div class="stamp"><div><b>체험존</b><span>퍼스널컬러·포토존</span></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="apply">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-kicker">참여신청</span>
-            <h2 class="section-title">희망 부스와 시간대를 선택하면<br />현장 상담이 더 빨라집니다</h2>
-            <p class="section-desc">Google 설문폼 기반으로 신청 정보를 수집하고, 부스별 예약·대기·상담 운영에 활용합니다.</p>
-          </div>
-        </div>
-
-        <div class="apply-panel reveal">
-          <div class="apply-visual">
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Dashboard Intro -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
-              <div class="qr-mock" aria-label="QR 코드 삽입 영역">
-                <i></i><i></i><i></i><i></i><i></i>
-                <i></i><i></i><i></i><i></i><i></i>
-                <i></i><i></i><i></i><i></i><i></i>
-                <i></i><i></i><i></i><i></i><i></i>
-                <i></i><i></i><i></i><i></i><i></i>
-              </div>
-              <h3>QR 신청 영역</h3>
-              <p>실제 운영 시 구글설문 링크 또는 QR 이미지를 이 영역에 삽입하면 됩니다.</p>
+                <span class="bg-blue-50 text-chosunblue font-bold text-xs px-2.5 py-1 rounded-md">체계지원 프로세스 & 성과관리</span>
+                <h2 class="text-2xl font-black text-slate-800 mt-2">조선대학교 진로취업박람회 채용연계 성과 관리</h2>
+                <p class="text-sm text-slate-500 mt-1">기업 인사담당자와 학생 간의 사전 매칭부터 최종 합격, 사후 매칭 전환까지의 퍼널을 체계적으로 추적합니다.</p>
             </div>
-            <a class="btn" style="background:#fff;color:var(--blue);align-self:flex-start;" href="#">신청 링크 연결 예정</a>
-          </div>
-          <div class="apply-form">
-            <span class="section-kicker">신청폼 구성</span>
-            <div class="step-list">
-              <div class="apply-step"><div class="step-no">1</div><div><strong>참여신청 기본정보</strong><span>이름, 학과, 학번, 연락처, 학년 등 기본정보를 입력합니다.</span></div></div>
-              <div class="apply-step"><div class="step-no">2</div><div><strong>참여희망 분야 선택</strong><span>기업상담, 입사지원, 동문멘토링, 취업컨설팅, 이벤트 부스를 선택합니다.</span></div></div>
-              <div class="apply-step"><div class="step-no">3</div><div><strong>희망 부스·시간대 예약</strong><span>참여희망 부스와 상담 가능 시간대를 선택하여 현장 대기 시간을 줄입니다.</span></div></div>
-              <div class="apply-step"><div class="step-no">4</div><div><strong>간단한 자기소개 입력</strong><span>학과, 자격증, 희망직무, 관련경험, 나의 다짐 또는 한마디를 작성합니다.</span></div></div>
-              <div class="apply-step"><div class="step-no">5</div><div><strong>입사지원서류 제출 선택</strong><span>이력서·자기소개서 등 입사지원 서류는 선택 제출로 운영합니다.</span></div></div>
+            <!-- Quick Stats (Removed Total Booths metric, updated target to 10 as requested) -->
+            <div class="flex gap-4 w-full md:w-auto">
+                <div class="bg-emerald-50 rounded-xl p-4 flex-1 md:flex-initial text-center border border-emerald-100 min-w-[160px]">
+                    <span class="text-xs text-emerald-700 block">최종 합격 목표</span>
+                    <span class="text-xl font-bold text-emerald-600">10명 이상</span>
+                </div>
             </div>
-            <div class="link-placeholder">
-              운영자 메모: 실제 홈페이지 게시 전 신청 버튼의 href 값에 Google Form URL을 넣고, QR 이미지를 교체하세요.
+        </div>
+
+        <!-- Tab Controls -->
+        <div class="flex border-b border-slate-200 mb-6 space-x-2 overflow-x-auto">
+            <button onclick="switchTab('tab-process')" id="btn-tab-process" class="tab-btn px-5 py-3 text-sm font-bold text-chosunblue border-b-2 border-chosunblue flex items-center space-x-2 whitespace-nowrap">
+                <i class="fa-solid fa-network-wired"></i>
+                <span>1. 체계지원 프로세스 (6단계)</span>
+            </button>
+            <button onclick="switchTab('tab-funnel')" id="btn-tab-funnel" class="tab-btn px-5 py-3 text-sm font-medium text-slate-500 hover:text-chosunblue hover:border-b-2 hover:border-slate-300 flex items-center space-x-2 whitespace-nowrap">
+                <i class="fa-solid fa-filter text-chosunaccent"></i>
+                <span>2. 실시간 성과관리 퍼널 시뮬레이터</span>
+            </button>
+        </div>
+
+        <!-- TAB 1: PROCESS -->
+        <div id="tab-process" class="tab-content block space-y-6">
+            <!-- 6 Step Horizontal/Vertical Stepper -->
+            <div class="grid grid-cols-1 md:grid-cols-6 gap-4">
+                <!-- Step 1 -->
+                <div onclick="selectStep(1)" id="step-card-1" class="step-card cursor-pointer bg-white border-2 border-chosunblue p-5 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 relative">
+                    <div class="absolute -top-3 left-4 bg-chosunblue text-white text-xs font-black w-6 h-6 rounded-full flex items-center justify-center">1</div>
+                    <div class="text-chosunblue font-bold text-sm mt-1">채용기업 안내</div>
+                    <p class="text-xs text-slate-500 mt-2 line-clamp-2">참여 기업 직무 기술서(JD) 배포 및 사전 공시</p>
+                    <span class="text-[10px] mt-3 inline-block px-2 py-0.5 bg-blue-50 text-chosunblue font-medium rounded">D-15 ~ D-7</span>
+                </div>
+                <!-- Step 2 -->
+                <div onclick="selectStep(2)" id="step-card-2" class="step-card cursor-pointer bg-white border border-slate-200 p-5 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 relative">
+                    <div class="absolute -top-3 left-4 bg-slate-300 text-slate-600 text-xs font-black w-6 h-6 rounded-full flex items-center justify-center">2</div>
+                    <div class="text-slate-800 font-bold text-sm mt-1">입사서류 제출</div>
+                    <p class="text-xs text-slate-500 mt-2 line-clamp-2">역량 중심의 공통 서류 접수 및 개인정보 동의 처리</p>
+                    <span class="text-[10px] mt-3 inline-block px-2 py-0.5 bg-slate-100 text-slate-600 font-medium rounded">D-7 ~ D-3</span>
+                </div>
+                <!-- Step 3 -->
+                <div onclick="selectStep(3)" id="step-card-3" class="step-card cursor-pointer bg-white border border-slate-200 p-5 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 relative">
+                    <div class="absolute -top-3 left-4 bg-slate-300 text-slate-600 text-xs font-black w-6 h-6 rounded-full flex items-center justify-center">3</div>
+                    <div class="text-slate-800 font-bold text-sm mt-1">서류 사전 전달</div>
+                    <p class="text-xs text-slate-500 mt-2 line-clamp-2">기업담당자 서류 매칭 및 사전 심사(Pre-Screening)</p>
+                    <span class="text-[10px] mt-3 inline-block px-2 py-0.5 bg-slate-100 text-slate-600 font-medium rounded">D-3 ~ D-1</span>
+                </div>
+                <!-- Step 4 -->
+                <div onclick="selectStep(4)" id="step-card-4" class="step-card cursor-pointer bg-white border border-slate-200 p-5 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 relative">
+                    <div class="absolute -top-3 left-4 bg-slate-300 text-slate-600 text-xs font-black w-6 h-6 rounded-full flex items-center justify-center">4</div>
+                    <div class="text-slate-800 font-bold text-sm mt-1">1차 결과 통보</div>
+                    <p class="text-xs text-slate-500 mt-2 line-clamp-2">체육관 현장 면접 평가 집계 후 1차 합격 발표</p>
+                    <span class="text-[10px] mt-3 inline-block px-2 py-0.5 bg-slate-100 text-slate-600 font-medium rounded">D-Day ~ D+7</span>
+                </div>
+                <!-- Step 5 -->
+                <div onclick="selectStep(5)" id="step-card-5" class="step-card cursor-pointer bg-white border border-slate-200 p-5 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 relative">
+                    <div class="absolute -top-3 left-4 bg-slate-300 text-slate-600 text-xs font-black w-6 h-6 rounded-full flex items-center justify-center">5</div>
+                    <div class="text-slate-800 font-bold text-sm mt-1">2차 면접 진행</div>
+                    <p class="text-xs text-slate-500 mt-2 line-clamp-2">참여 기업 자체 최종 심층 전형 및 일정 조율</p>
+                    <span class="text-[10px] mt-3 inline-block px-2 py-0.5 bg-slate-100 text-slate-600 font-medium rounded">D+7 ~ D+20</span>
+                </div>
+                <!-- Step 6 -->
+                <div onclick="selectStep(6)" id="step-card-6" class="step-card cursor-pointer bg-white border border-slate-200 p-5 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 relative">
+                    <div class="absolute -top-3 left-4 bg-slate-300 text-slate-600 text-xs font-black w-6 h-6 rounded-full flex items-center justify-center">6</div>
+                    <div class="text-slate-800 font-bold text-sm mt-1">최종합격 & 성과</div>
+                    <p class="text-xs text-slate-500 mt-2 line-clamp-2">문화마일리지 특전 연계 및 정량 성과 정산</p>
+                    <span class="text-[10px] mt-3 inline-block px-2 py-0.5 bg-slate-100 text-slate-600 font-medium rounded">D+20 ~ D+30</span>
+                </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section>
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-kicker">현장 운영 안내</span>
-            <h2 class="section-title">예약 시간 5분 전 대기,<br />부스별 10~15분 집중 상담</h2>
-          </div>
-        </div>
-        <div class="guide-grid reveal">
-          <article class="guide-card">
-            <h3>참여자 안내</h3>
-            <p>희망 부스와 시간대를 기준으로 현장 동선을 확인해주세요.</p>
-            <ul>
-              <li>상담 예약 시간 5분 전 부스 근처 대기</li>
-              <li>운영스탭에게 대기 중임을 안내</li>
-              <li>상담 종료 후 다음 예약 또는 이벤트존 이동</li>
-            </ul>
-          </article>
-          <article class="guide-card">
-            <h3>상담·멘토링 운영</h3>
-            <p>짧고 밀도 높은 상담을 위해 질문을 미리 준비하면 좋습니다.</p>
-            <ul>
-              <li>부스별 상담·멘토링 10~15분 진행</li>
-              <li>15분 경과 시 다음 상담을 위해 종료 요청 가능</li>
-              <li>상담 내용은 후속 취업지원 프로그램과 연계</li>
-            </ul>
-          </article>
-          <article class="guide-card">
-            <h3>입사지원·후속면접</h3>
-            <p>기업별 현장 접수 기준에 따라 입사지원 또는 추가 면접이 진행됩니다.</p>
-            <ul>
-              <li>서류 제출자는 기업별 안내 기준에 따라 확인</li>
-              <li>1차면접 후 추가면접은 10일 이내 회사 공지 예정</li>
-              <li>취업전략팀 후속상담으로 지원전략 보완</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="venue">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-kicker">오시는 길</span>
-            <h2 class="section-title">조선대학교 체육대학<br />1층 체육관</h2>
-            <p class="section-desc">현장에는 안내데스크, 행사장 배치도, 부스 현황판, A보드 안내판을 배치하여 참여자가 쉽게 이동할 수 있도록 운영합니다.</p>
-          </div>
-        </div>
-        <div class="venue reveal">
-          <div class="map-mock" aria-label="지도 시안">
-            <div class="map-road r1"></div>
-            <div class="map-road r2"></div>
-            <div class="map-road r3"></div>
-            <div class="pin" aria-hidden="true"></div>
-            <div class="map-label">체육대학 1층 체육관</div>
-          </div>
-          <div class="venue-info">
-            <span class="section-kicker">VENUE INFO</span>
-            <h2 class="section-title" style="font-size:36px;margin-top:14px;">행사장 안내</h2>
-            <div class="venue-list">
-              <div class="venue-item"><div class="venue-icon">📍</div><div><strong>주소</strong><span>광주광역시 동구 조선대길 146</span></div></div>
-              <div class="venue-item"><div class="venue-icon">🧭</div><div><strong>주요 동선</strong><span>안내데스크 → 기업상담관 → 멘토링관 → 체험존 → 후속상담</span></div></div>
-              <div class="venue-item"><div class="venue-icon">🪧</div><div><strong>현장 안내물</strong><span>행사장 배치도, 부스 현황판, 프로그램 시간표, 안내 A보드</span></div></div>
-              <div class="venue-item"><div class="venue-icon">☎️</div><div><strong>문의</strong><span>조선대학교 취업지원부서 / 운영사무국 연락처 삽입 예정</span></div></div>
+            <!-- Detailed Step Description Panel -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:p-8">
+                <div id="step-details-content">
+                    <!-- Dynamic content will be injected here. Defaulting to Step 1. -->
+                    <div class="flex flex-col lg:flex-row gap-8">
+                        <div class="flex-1 space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <span class="bg-chosunblue text-white text-xs font-bold px-3 py-1.5 rounded-md">단계 01</span>
+                                <h3 class="text-xl font-bold text-slate-800">채용기업 안내 및 사전 공시</h3>
+                            </div>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                박람회에 참여하는 우수 핵심기업 및 동문 매칭용 기업 정보의 상세 가이드라인을 작성하여 배포합니다. 각 기업별 직무 기술서(JD)와 채용 요건, 급여 및 직무 환경 등을 투명하게 공개하여 구직 학생들의 적합한 직무 선택을 유도합니다.
+                            </p>
+                            <div class="bg-chosunsky rounded-xl p-4 border border-blue-50">
+                                <h4 class="font-bold text-xs text-chosunblue uppercase tracking-wider mb-2">💡 주요 담당 과업 및 통제 관리</h4>
+                                <ul class="text-xs text-slate-600 space-y-2 list-disc pl-4">
+                                    <li>기업별 구체적인 수행 직무 안내 카드뉴스 제작 및 배포</li>
+                                    <li>대학일자리플러스센터 홈페이지 및 교내 공식 온·오프라인 채널 활용 사전 홍보</li>
+                                    <li>참가 희망 학생의 흥미·적성에 근거한 타겟 기업 사전 연결 시스템 연계</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="w-full lg:w-80 bg-slate-50 p-6 rounded-2xl border border-slate-100 space-y-4">
+                            <div class="text-xs font-bold text-slate-400 uppercase tracking-widest">리스크 & 보완 조치</div>
+                            <div class="space-y-3">
+                                <div class="bg-rose-50 border-l-4 border-rose-500 p-3 text-xs">
+                                    <span class="font-bold text-rose-800 block">이탈 리스크</span>
+                                    <span class="text-rose-700">단순 관심 위주의 현장 탐색으로 실질적 매칭 실패율 증대 우려</span>
+                                </div>
+                                <div class="bg-emerald-50 border-l-4 border-emerald-500 p-3 text-xs">
+                                    <span class="font-bold text-emerald-800 block">센터 보완책</span>
+                                    <span class="text-emerald-700">핵심 채용 조건(급여, 복지 등)의 선제적 확인 및 직무 비교 지표 제공</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
+
+            <!-- Graphic Image Placeholder representing the systematic integration -->
+            <div class="bg-gradient-to-r from-chosunblue to-chosunnavy rounded-2xl p-6 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
+                <div class="space-y-2 text-center md:text-left">
+                    <h3 class="text-lg font-bold"><i class="fa-solid fa-graduation-cap text-chosunaccent mr-2"></i>조선대학교 광주·전남 거버넌스 연계</h3>
+                    <p class="text-xs text-blue-100 max-w-xl">광주 및 전남 관내 유관 대학 및 청년센터와의 강력한 협력 네트워크를 통하여 광주 전남 지역 청년 및 미취업자 구직층을 집중 유치함으로써, 고용노동부 평가 '우수' 등급 수성 및 지역 균형 상생 발전에 이바지합니다.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-xs bg-white/10 px-3 py-1.5 rounded-full border border-white/10">전남대</span>
+                    <span class="text-xs bg-white/10 px-3 py-1.5 rounded-full border border-white/10">호남대</span>
+                    <span class="text-xs bg-white/10 px-3 py-1.5 rounded-full border border-white/10">동강대</span>
+                    <span class="text-xs bg-white/10 px-3 py-1.5 rounded-full border border-white/10">광주청년센터</span>
+                </div>
+            </div>
         </div>
-      </div>
-    </section>
 
-    <section id="faq">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-kicker">FAQ</span>
-            <h2 class="section-title">자주 묻는 질문</h2>
-          </div>
+        <!-- TAB 2: FUNNEL SIMULATOR -->
+        <div id="tab-funnel" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Inputs & Settings (Col 5) -->
+                <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-100 shadow-sm space-y-6">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800">퍼널 데이터 실시간 조정</h3>
+                        <p class="text-xs text-slate-500 mt-1">각 채용 단계별 수치 데이터를 수정하면 우측 성과관리 분석 차트가 실시간 동적 계산되어 변경됩니다.</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Stat Item 1 -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                                    1단계: 박람회 홍보 및 공고 노출자 수
+                                </label>
+                                <span class="text-xs font-black text-slate-800" id="val-disp-1">400명</span>
+                            </div>
+                            <input type="range" id="input-step-1" min="100" max="1000" value="400" step="10" oninput="updateFunnel()" class="w-full h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-chosunnavy">
+                        </div>
+
+                        <!-- Stat Item 2 -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-blue-300"></span>
+                                    2단계: 입사 지원서 제출 및 사전 접수자 수
+                                </label>
+                                <span class="text-xs font-black text-slate-800" id="val-disp-2">220명</span>
+                            </div>
+                            <input type="range" id="input-step-2" min="50" max="500" value="220" step="5" oninput="updateFunnel()" class="w-full h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-blue-400">
+                        </div>
+
+                        <!-- Stat Item 3 -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+                                    3단계: 체육관 현장 면접 실참여 인원수
+                                </label>
+                                <span class="text-xs font-black text-slate-800" id="val-disp-3">130명</span>
+                            </div>
+                            <input type="range" id="input-step-3" min="30" max="300" value="130" step="5" oninput="updateFunnel()" class="w-full h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                        </div>
+
+                        <!-- Stat Item 4 -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                                    4단계: 1차 평가 합격자 수 (2차 대상)
+                                </label>
+                                <span class="text-xs font-black text-slate-800" id="val-disp-4">45명</span>
+                            </div>
+                            <input type="range" id="input-step-4" min="10" max="150" value="45" step="2" oninput="updateFunnel()" class="w-full h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-purple-500">
+                        </div>
+
+                        <!-- Stat Item 5 -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                                    5단계: 2차 최종 면접 실응시자 수
+                                </label>
+                                <span class="text-xs font-black text-slate-800" id="val-disp-5">30명</span>
+                            </div>
+                            <input type="range" id="input-step-5" min="5" max="80" value="30" step="1" oninput="updateFunnel()" class="w-full h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-amber-500">
+                        </div>
+
+                        <!-- Stat Item 6 -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                    6단계: 최종 합격 채용 확정 인원수
+                                </label>
+                                <span class="text-xs font-black text-slate-800" id="val-disp-6">15명</span>
+                            </div>
+                            <input type="range" id="input-step-6" min="1" max="40" value="15" step="1" oninput="updateFunnel()" class="w-full h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-emerald-500">
+                        </div>
+                    </div>
+
+                    <div class="bg-chosunsky rounded-xl p-4 border border-blue-50/50 space-y-2">
+                        <div class="text-xs font-bold text-slate-700">📌 성과분석 가이드라인</div>
+                        <p class="text-[11px] text-slate-500 leading-relaxed">
+                            최종합격 인원이 10명 이상 도출되는 경우 박람회 성과 기준(우수)을 달성하게 됩니다. 조선대학교 체육관 현장에서의 정밀 매칭 전환율을 확보하세요.
+                        </p>
+                        <button onclick="resetFunnelDefault()" class="text-xs text-chosunblue font-bold hover:underline flex items-center gap-1">
+                            <i class="fa-solid fa-rotate-left"></i> 기본 기획값으로 초기화
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Funnel Visualization & Analysis (Col 7) -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-lg font-bold text-slate-800">박람회 채용 성과관리 퍼널</h3>
+                            <span class="text-xs bg-emerald-50 text-emerald-700 font-bold px-2 py-1 rounded border border-emerald-100" id="status-badge">목표 완수 (우수)</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1">상위 단계로부터의 각 전형 전환율 및 종합 최종 합격률에 대한 지표입니다.</p>
+                    </div>
+
+                    <!-- Visual Funnel Render Area -->
+                    <div class="my-6 space-y-2" id="funnel-container">
+                        <!-- Step 1 Bar -->
+                        <div class="relative flex items-center justify-between p-3 rounded-lg text-white font-bold transition-all duration-300 shadow-sm" style="background: linear-gradient(90deg, #00254C 0%, #004c97 100%); width: 100%;" id="funnel-bar-1">
+                            <div class="flex items-center space-x-2 text-xs sm:text-sm">
+                                <span class="bg-white/20 w-5 h-5 rounded-full flex items-center justify-center text-[10px]">1</span>
+                                <span>공고 노출 및 관심 청년</span>
+                            </div>
+                            <div class="text-right text-xs sm:text-sm">
+                                <span id="funnel-val-1">400명</span>
+                                <span class="ml-2 opacity-75">(100%)</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 Bar -->
+                        <div class="relative flex items-center justify-between p-3 rounded-lg text-white font-bold transition-all duration-300 shadow-sm" style="background: linear-gradient(90deg, #0284C7 0%, #0EA5E9 100%); width: 85%; margin: 0 auto;" id="funnel-bar-2">
+                            <div class="flex items-center space-x-2 text-xs sm:text-sm">
+                                <span class="bg-white/20 w-5 h-5 rounded-full flex items-center justify-center text-[10px]">2</span>
+                                <span>서류 사전 제출</span>
+                            </div>
+                            <div class="text-right text-xs sm:text-sm">
+                                <span id="funnel-val-2">220명</span>
+                                <span class="ml-2 text-sky-100 text-[10px]" id="funnel-ratio-2">전환 55.0%</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 Bar -->
+                        <div class="relative flex items-center justify-between p-3 rounded-lg text-white font-bold transition-all duration-300 shadow-sm" style="background: linear-gradient(90deg, #6366F1 0%, #818CF8 100%); width: 70%; margin: 0 auto;" id="funnel-bar-3">
+                            <div class="flex items-center space-x-2 text-xs sm:text-sm">
+                                <span class="bg-white/20 w-5 h-5 rounded-full flex items-center justify-center text-[10px]">3</span>
+                                <span>체육관 현장 실제 면접</span>
+                            </div>
+                            <div class="text-right text-xs sm:text-sm">
+                                <span id="funnel-val-3">130명</span>
+                                <span class="ml-2 text-indigo-100 text-[10px]" id="funnel-ratio-3">전환 59.1%</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 Bar -->
+                        <div class="relative flex items-center justify-between p-3 rounded-lg text-white font-bold transition-all duration-300 shadow-sm" style="background: linear-gradient(90deg, #A855F7 0%, #C084FC 100%); width: 55%; margin: 0 auto;" id="funnel-bar-4">
+                            <div class="flex items-center space-x-2 text-xs sm:text-sm">
+                                <span class="bg-white/20 w-5 h-5 rounded-full flex items-center justify-center text-[10px]">4</span>
+                                <span>1차 합격 (2차 대상)</span>
+                            </div>
+                            <div class="text-right text-xs sm:text-sm">
+                                <span id="funnel-val-4">45명</span>
+                                <span class="ml-2 text-purple-100 text-[10px]" id="funnel-ratio-4">전환 34.6%</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 Bar -->
+                        <div class="relative flex items-center justify-between p-3 rounded-lg text-white font-bold transition-all duration-300 shadow-sm" style="background: linear-gradient(90deg, #F59E0B 0%, #FBBF24 100%); width: 40%; margin: 0 auto;" id="funnel-bar-5">
+                            <div class="flex items-center space-x-2 text-xs sm:text-sm">
+                                <span class="bg-white/20 w-5 h-5 rounded-full flex items-center justify-center text-[10px]">5</span>
+                                <span>2차 실면접 응시</span>
+                            </div>
+                            <div class="text-right text-xs sm:text-sm">
+                                <span id="funnel-val-5">30명</span>
+                                <span class="ml-2 text-amber-100 text-[10px]" id="funnel-ratio-5">전환 66.7%</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 6 Bar -->
+                        <div class="relative flex items-center justify-between p-3 rounded-lg text-white font-bold transition-all duration-300 shadow-sm" style="background: linear-gradient(90deg, #10B981 0%, #34D399 100%); width: 30%; margin: 0 auto;" id="funnel-bar-6">
+                            <div class="flex items-center space-x-2 text-xs sm:text-sm">
+                                <span class="bg-white/20 w-5 h-5 rounded-full flex items-center justify-center text-[10px]">6</span>
+                                <span>최종 취업 합격</span>
+                            </div>
+                            <div class="text-right text-xs sm:text-sm">
+                                <span id="funnel-val-6">15명</span>
+                                <span class="ml-2 text-emerald-100 text-[10px]" id="funnel-ratio-6">전환 50.0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Computed Analysis Area -->
+                    <div class="border-t border-slate-100 pt-4 grid grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 text-center">
+                            <span class="text-[10px] text-slate-400 font-bold block">전체 통합 취업 성공률</span>
+                            <span class="text-lg font-black text-slate-800" id="stat-total-conversion">3.75%</span>
+                            <span class="text-[9px] text-slate-400 block mt-0.5">홍보 노출 대비 합격자</span>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 text-center">
+                            <span class="text-[10px] text-slate-400 font-bold block">서류접수 대비 최종합격률</span>
+                            <span class="text-lg font-black text-chosunblue" id="stat-doc-conversion">6.82%</span>
+                            <span class="text-[9px] text-slate-400 block mt-0.5">실구직 지원 대비 합격자</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="faq-grid reveal">
-          <details class="faq-card" open>
-            <summary>사전신청을 꼭 해야 하나요?</summary>
-            <p>원활한 상담 운영을 위해 사전신청을 권장합니다. 현장 접수도 가능하나, 희망 부스와 시간대는 사전신청자에게 우선 배정될 수 있습니다.</p>
-          </details>
-          <details class="faq-card">
-            <summary>여러 부스를 신청할 수 있나요?</summary>
-            <p>가능합니다. 단, 같은 시간대 중복 예약을 피하고 상담 시간 5분 전에는 해당 부스 주변에서 대기해주세요.</p>
-          </details>
-          <details class="faq-card">
-            <summary>입사지원서류는 필수 제출인가요?</summary>
-            <p>선택 제출입니다. 실제 채용상담이나 입사지원을 희망하는 경우 이력서와 자기소개서를 준비하면 상담의 실효성이 높아집니다.</p>
-          </details>
-          <details class="faq-card">
-            <summary>상담 시간은 얼마나 걸리나요?</summary>
-            <p>기업상담, 멘토링, 입사지원 면접은 부스별 10~15분 기준으로 운영됩니다. 대기 인원에 따라 현장에서 조정될 수 있습니다.</p>
-          </details>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 border-t border-slate-200 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-400 space-y-2">
+            <p>본 대시보드는 2026학년도 조선대학교 진로취업페스타의 채용연계 제안 및 성과 관리를 시뮬레이션하기 위해 가상으로 조정되었습니다.</p>
+            <p>© 2026 CHOSUN UNIVERSITY. ALL RIGHTS RESERVED.</p>
         </div>
-      </div>
-    </section>
+    </footer>
 
-    <div class="container">
-      <div class="final-cta reveal">
-        <div>
-          <h2>10월 28일, 조선대에서<br />나의 다음 커리어를 만나보세요.</h2>
-          <p>사전신청으로 희망 부스와 시간을 먼저 선택하고, 현장에서 기업·동문·취업전문가와 연결되는 경험을 시작하세요.</p>
-        </div>
-        <a class="btn" href="#apply">참여신청하기</a>
-      </div>
-    </div>
-  </main>
+    <!-- JS Logic for Tab switching, Process description rendering, and Real-time Funnel scaling -->
+    <script>
+        // Tab system
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
 
-  <footer>
-    <div class="container footer-grid">
-      <div>
-        <div class="brand" style="color:white;">
-          <div class="brand-mark">CSU</div>
-          <div class="brand-title">
-            <strong>2026 조선대 진로취업박람회</strong>
-            <span style="color:rgba(255,255,255,.62);">CHOSUN CAREER FAIR 2026</span>
-          </div>
-        </div>
-        <p>본 페이지는 제안·홍보용 홈페이지 시안입니다. 실제 운영 시 신청 링크, 최종 참여기업, 부스 배치도, 문의처, 개인정보 수집·이용 동의 문구를 확정 후 게시해야 합니다.</p>
-      </div>
-      <div class="footer-links">
-        <a href="#about">행사소개</a>
-        <a href="#program">프로그램</a>
-        <a href="#booths">부스안내</a>
-        <a href="#apply">신청안내</a>
-        <a href="#venue">오시는 길</a>
-      </div>
-    </div>
-  </footer>
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-chosunblue', 'border-b-2', 'border-chosunblue');
+                btn.classList.add('text-slate-500', 'hover:text-chosunblue');
+            });
 
-  <script>
-    const target = new Date('2026-10-28T10:00:00+09:00').getTime();
-    const setText = (id, value) => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = String(value).padStart(2, '0');
-    };
-    function updateCountdown() {
-      const now = Date.now();
-      const diff = Math.max(0, target - now);
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
-      setText('days', days);
-      setText('hours', hours);
-      setText('minutes', minutes);
-      setText('seconds', seconds);
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            activeBtn.classList.remove('text-slate-500', 'hover:text-chosunblue');
+            activeBtn.classList.add('text-chosunblue', 'border-b-2', 'border-chosunblue');
+        }
 
-    const menuBtn = document.querySelector('.menu-btn');
-    const navLinks = document.getElementById('navLinks');
-    menuBtn?.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    navLinks?.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuBtn?.setAttribute('aria-expanded', 'false');
-      });
-    });
+        // Stepper description details storage
+        const stepDetails = {
+            1: {
+                title: "채용기업 안내 및 사전 공시",
+                time: "D-15 ~ D-7",
+                bg: "bg-chosunblue",
+                desc: "조선대학교 체육관 진로취업페스타에 참여하는 대기업, 공기업 및 지역 강소기업의 세부 직무 요건, 연봉 수준, 근무 여건을 가이드 북 형태로 배포하여 지원 매칭률을 높입니다.",
+                tasks: [
+                    "기업별 상세 수행 직무 가이드 배포 및 카드뉴스 제작",
+                    "지역 거버넌스 대학(전남대, 호남대 등) 및 유관 고교 채널 사전 안내",
+                    "관심 인원의 사전 유입을 위한 CSU 마일리지가 수반되는 사전 신청 오픈"
+                ],
+                risk: "실무 정보 부재로 인한 당일 일회성 부스 구경 현상",
+                solution: "투명하고 확실한 채용 가이드 사전 고지 처리"
+            },
+            2: {
+                title: "입사서류 제출 (공통 표준 규격)",
+                time: "D-7 ~ D-3",
+                bg: "bg-blue-400",
+                desc: "체계적인 매칭 성공 데이터 구축을 위해, 대학 진로취업지원단에서 직접 감수한 역량 중심 공통 입사 지원서와 개인정보 동의 양식을 사전 접수받습니다.",
+                tasks: [
+                    "범용으로 사용 가능한 직무 맞춤형 표준 자기소개서 서류 제공",
+                    "개인정보 3자 제공 필수 동의 일체 온라인 수집 및 보안 처리 완료",
+                    "포트폴리오 첨부 프로세스 예외 마련을 통한 고품질 접수 보완"
+                ],
+                risk: "기재 누락 및 형식에 맞지 않는 불성실 서류 다수",
+                solution: "이력서 제출자 대상 인공지능(AI) 자동 첨삭 서비스 개방"
+            },
+            3: {
+                title: "제출 서류 기업 사전 전달 (Pre-Screening)",
+                time: "D-3 ~ D-1",
+                bg: "bg-indigo-500",
+                desc: "체육관 현장 매칭의 밀도를 획기적으로 향상하기 위해, 사전에 입사서류를 제출한 우수 청년들의 이력을 각 부스 인사담당자에게 사전에 전송합니다.",
+                tasks: [
+                    "참여 기업별 인사담당자 보안 포탈 전송 및 현장 매칭 시간 스케줄러 편성",
+                    "기업 실무진의 현장 방문 전 면접 대상자 프로필 인덱스 사전 파악 및 검토",
+                    "직무 지원 과밀 및 미달 상황 실시간 모니터링 후 부서 간 일정 재배치 조율"
+                ],
+                risk: "학생 노쇼(No-Show)로 인한 기업 담당자 대기 시간 발생",
+                solution: "예약자 전원 알림톡 주기적 발송 및 미참석 시 마일리지 패널티 고지"
+            },
+            4: {
+                title: "1차 결과 통보 및 체육관 현장평가",
+                time: "D-Day ~ D+7",
+                bg: "bg-purple-500",
+                desc: "10월 28일 당일 조선대학교 체육관에서 진행된 면접 평가 결과를 일목요연하게 취합하여, 실무 면접 1차 합격 여부를 즉각 일괄 발표합니다.",
+                tasks: [
+                    "체육관 내 부스 테이블 가동 상태 점검 및 현장 기업 실무 평가표 정밀 수거",
+                    "박람회 폐막 직후 일주일 이내에 면접 1차 합격 사실 개별 안내",
+                    "참여 학생 대상 만족도 조사 및 CSU 문화마일리지 포인트 일괄 반영"
+                ],
+                risk: "평가 취합 지연으로 인해 타 채용 기회로 우수 인재 이탈 가능성",
+                solution: "인사담당자 전산 평가 템플릿 제공 및 당일 채용 전형 수거"
+            },
+            5: {
+                title: "2차 면접 및 개별 기업 심층 심사",
+                time: "D+7 ~ D+20",
+                bg: "bg-amber-500",
+                desc: "1차 관문을 통과한 우수 조선대학교 학생들을 개별 기업 자체 전형인 본사 임원/실무 최종 면접 일정과 성공적으로 연계하고 일정을 적극 조율합니다.",
+                tasks: [
+                    "개별 면접을 위해 교내 상상관이 아닌 진로취업지원단 내 상담실 공간 제공",
+                    "최종 심층 면접 응시자 전원 대상 모의 면접 및 실전 대비 코칭 사후 지원",
+                    "기업 인사팀과 학생 사이의 이중 면접 일정 불일치 수시 조율"
+                ],
+                risk: "본사 면접 미응시자 또는 중도 포기자 대거 발생",
+                solution: "실전 모의면접 피드백 지원 및 면접 응원 키트 일괄 지원"
+            },
+            6: {
+                title: "최종합격자 통보 및 사후 지속 케어",
+                time: "D+20 ~ D+30",
+                bg: "bg-emerald-500",
+                desc: "최종 선발된 10명 이상의 최종 취업 인재를 공식 집계하고 탈락한 미취업 인력에게는 일대일 맞춤 취업 컨설팅을 즉각 재연계합니다.",
+                tasks: [
+                    "최종 합격 인원에 대한 조선대학교 문화마일리지 지급 처리 완료",
+                    "최초 지원 대비 최종 선발 전환에 이르는 종합 성과 퍼널 정성 보고서 분석",
+                    "탈락 인원에 대한 맞춤형 상시 알선 매칭 Pool 연계 및 이력 소실 차단"
+                ],
+                risk: "최종 합격 집계 이후 장기적인 구직 경로 추적 소실 및 이탈",
+                solution: "미취업 탈락인원 맞춤 매칭 2차 오픈 및 상시 컨설팅 연계"
+            }
+        };
 
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.booth-card');
-    filterButtons.forEach(button => {
-      button.addEventListener('click', () => {
-        filterButtons.forEach(b => b.classList.remove('active'));
-        button.classList.add('active');
-        const filter = button.dataset.filter;
-        cards.forEach(card => {
-          const show = filter === 'all' || card.dataset.category === filter;
-          card.style.display = show ? 'grid' : 'none';
-        });
-      });
-    });
+        function selectStep(stepNum) {
+            // Remove border highlighting from all
+            document.querySelectorAll('.step-card').forEach((card, idx) => {
+                card.classList.remove('border-2', 'border-chosunblue', 'shadow-md');
+                card.classList.add('border-slate-200');
+                
+                // Reset badges
+                const badge = card.querySelector('.absolute');
+                badge.classList.remove('bg-chosunblue', 'text-white');
+                badge.classList.add('bg-slate-300', 'text-slate-600');
+            });
 
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-  </script>
+            // Add highlight to clicked card
+            const selectedCard = document.getElementById(`step-card-${stepNum}`);
+            selectedCard.classList.remove('border-slate-200');
+            selectedCard.classList.add('border-2', 'border-chosunblue', 'shadow-md');
+            
+            const selectedBadge = selectedCard.querySelector('.absolute');
+            selectedBadge.classList.remove('bg-slate-300', 'text-slate-600');
+            selectedBadge.classList.add('bg-chosunblue', 'text-white');
+
+            // Render details
+            const data = stepDetails[stepNum];
+            let tasksHtml = '';
+            data.tasks.forEach(task => {
+                tasksHtml += `<li>${task}</li>`;
+            });
+
+            document.getElementById('step-details-content').innerHTML = `
+                <div class="flex flex-col lg:flex-row gap-8 animate-fade-in">
+                    <div class="flex-1 space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <span class="${data.bg} text-white text-xs font-bold px-3 py-1.5 rounded-md">단계 0${stepNum}</span>
+                            <h3 class="text-xl font-bold text-slate-800">${data.title}</h3>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed">${data.desc}</p>
+                        <div class="bg-chosunsky rounded-xl p-4 border border-blue-50">
+                            <h4 class="font-bold text-xs text-chosunblue uppercase tracking-wider mb-2">💡 주요 담당 과업 및 통제 관리</h4>
+                            <ul class="text-xs text-slate-600 space-y-2 list-disc pl-4">
+                                ${tasksHtml}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-80 bg-slate-50 p-6 rounded-2xl border border-slate-100 space-y-4">
+                        <div class="text-xs font-bold text-slate-400 uppercase tracking-widest">리스크 & 보완 조치</div>
+                        <div class="space-y-3">
+                            <div class="bg-rose-50 border-l-4 border-rose-500 p-3 text-xs">
+                                <span class="font-bold text-rose-800 block">이탈 리스크</span>
+                                <span class="text-rose-700">${data.risk}</span>
+                            </div>
+                            <div class="bg-emerald-50 border-l-4 border-emerald-500 p-3 text-xs">
+                                <span class="font-bold text-emerald-800 block">센터 보완책</span>
+                                <span class="text-emerald-700">${data.solution}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Funnel calculation
+        function updateFunnel() {
+            // Collect input values (with logical guards)
+            let s1 = parseInt(document.getElementById('input-step-1').value);
+            let s2 = parseInt(document.getElementById('input-step-2').value);
+            let s3 = parseInt(document.getElementById('input-step-3').value);
+            let s4 = parseInt(document.getElementById('input-step-4').value);
+            let s5 = parseInt(document.getElementById('input-step-5').value);
+            let s6 = parseInt(document.getElementById('input-step-6').value);
+
+            // Constraint logic to prevent illogical hierarchy (e.g., more hires than applicants)
+            if (s2 > s1) { s2 = s1; document.getElementById('input-step-2').value = s2; }
+            if (s3 > s2) { s3 = s2; document.getElementById('input-step-3').value = s3; }
+            if (s4 > s3) { s4 = s3; document.getElementById('input-step-4').value = s4; }
+            if (s5 > s4) { s5 = s4; document.getElementById('input-step-5').value = s5; }
+            if (s6 > s5) { s6 = s5; document.getElementById('input-step-6').value = s6; }
+
+            // Display numerical values
+            document.getElementById('val-disp-1').innerText = `${s1}명`;
+            document.getElementById('val-disp-2').innerText = `${s2}명`;
+            document.getElementById('val-disp-3').innerText = `${s3}명`;
+            document.getElementById('val-disp-4').innerText = `${s4}명`;
+            document.getElementById('val-disp-5').innerText = `${s5}명`;
+            document.getElementById('val-disp-6').innerText = `${s6}명`;
+
+            // Display funnel inner values
+            document.getElementById('funnel-val-1').innerText = `${s1}명`;
+            document.getElementById('funnel-val-2').innerText = `${s2}명`;
+            document.getElementById('funnel-val-3').innerText = `${s3}명`;
+            document.getElementById('funnel-val-4').innerText = `${s4}명`;
+            document.getElementById('funnel-val-5').innerText = `${s5}명`;
+            document.getElementById('funnel-val-6').innerText = `${s6}명`;
+
+            // Calculate ratios (step-to-step)
+            const r2 = ((s2 / s1) * 100).toFixed(1);
+            const r3 = ((s3 / s2) * 100).toFixed(1);
+            const r4 = ((s4 / s3) * 100).toFixed(1);
+            const r5 = ((s5 / s4) * 100).toFixed(1);
+            const r6 = ((s6 / s5) * 100).toFixed(1);
+
+            document.getElementById('funnel-ratio-2').innerText = `전환 ${r2}%`;
+            document.getElementById('funnel-ratio-3').innerText = `전환 ${r3}%`;
+            document.getElementById('funnel-ratio-4').innerText = `전환 ${r4}%`;
+            document.getElementById('funnel-ratio-5').innerText = `전환 ${r5}%`;
+            document.getElementById('funnel-ratio-6').innerText = `전환 ${r6}%`;
+
+            // Calculate overall stats
+            const totalConversion = ((s6 / s1) * 100).toFixed(2);
+            const docConversion = ((s6 / s2) * 100).toFixed(2);
+
+            document.getElementById('stat-total-conversion').innerText = `${totalConversion}%`;
+            document.getElementById('stat-doc-conversion').innerText = `${docConversion}%`;
+
+            // Update bar widths relative to Step 1 (representing 100%)
+            const w2 = Math.max(35, (s2 / s1) * 100);
+            const w3 = Math.max(35, (s3 / s1) * 100);
+            const w4 = Math.max(35, (s4 / s1) * 100);
+            const w5 = Math.max(35, (s5 / s1) * 100);
+            const w6 = Math.max(35, (s6 / s1) * 100);
+
+            document.getElementById('funnel-bar-2').style.width = `${w2}%`;
+            document.getElementById('funnel-bar-3').style.width = `${w3}%`;
+            document.getElementById('funnel-bar-4').style.width = `${w4}%`;
+            document.getElementById('funnel-bar-5').style.width = `${w5}%`;
+            document.getElementById('funnel-bar-6').style.width = `${w6}%`;
+
+            // Goal/Achievement status badge (Adapted for Chosun's 10-person target)
+            const statusBadge = document.getElementById('status-badge');
+            if (s6 >= 10) {
+                statusBadge.innerText = `목표 달성 (우수)`;
+                statusBadge.className = "text-xs bg-emerald-50 text-emerald-700 font-bold px-2 py-1 rounded border border-emerald-100";
+            } else if (s6 >= 6) {
+                statusBadge.innerText = `목표 근접 (보통)`;
+                statusBadge.className = "text-xs bg-amber-50 text-amber-700 font-bold px-2 py-1 rounded border border-amber-100";
+            } else {
+                statusBadge.innerText = `미달성 우려 (경고)`;
+                statusBadge.className = "text-xs bg-rose-50 text-rose-700 font-bold px-2 py-1 rounded border border-rose-100";
+            }
+        }
+
+        function resetFunnelDefault() {
+            document.getElementById('input-step-1').value = 400;
+            document.getElementById('input-step-2').value = 220;
+            document.getElementById('input-step-3').value = 130;
+            document.getElementById('input-step-4').value = 45;
+            document.getElementById('input-step-5').value = 30;
+            document.getElementById('input-step-6').value = 15;
+            updateFunnel();
+        }
+
+        // Initialize state
+        window.onload = function() {
+            selectStep(1);
+            updateFunnel();
+        };
+    </script>
 </body>
 </html>
